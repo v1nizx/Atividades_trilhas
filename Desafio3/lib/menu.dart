@@ -63,7 +63,7 @@ class MenuTerminal {
 
   void _mostrarBoasVindas() {
     print(separador('═'));
-    print('   💰  $nomeDoApp  ·  v$versao');
+    print('     $nomeDoApp  ·  v$versao');
     print('   $slogan');
     print(separador('═'));
     print('');
@@ -276,7 +276,7 @@ class MenuTerminal {
     final id = lerIdentificador('  ID da movimentação que deseja remover: ');
     if (id == null) {
       print(
-        '  ⚠  Identificador inválido. '
+        '    Identificador inválido. '
         'Use um número inteiro positivo (ex.: 3).',
       );
       return;
@@ -284,7 +284,7 @@ class MenuTerminal {
 
     final movimentacao = _gerenciador.buscarPorId(id);
     if (movimentacao == null) {
-      print('  ✖  Não existe movimentação com o ID #$id.');
+      print('    Não existe movimentação com o ID #$id.');
       return;
     }
 
@@ -299,14 +299,14 @@ class MenuTerminal {
     }
 
     _gerenciador.remover(id);
-    print('  ✔  Movimentação #$id removida. Os totais foram atualizados.');
+    print('    Movimentação #$id removida. Os totais foram atualizados.');
   }
 
   // ───────────────────────── Resumo ─────────────────────────
 
   Future<void> _mostrarResumo() async {
     print('');
-    print('  ⏳ Carregando o resumo financeiro...');
+    print('   Carregando o resumo financeiro...');
     final resumo = await _gerenciador.gerarResumo();
     print('');
     _imprimirResumo(resumo);
@@ -334,7 +334,7 @@ class MenuTerminal {
 
     print('  Gastos por categoria:');
     if (resumo.gastosPorCategoria.isEmpty) {
-      print('    Nenhuma despesa registrada. 🎉');
+      print('    Nenhuma despesa registrada. ');
     } else {
       for (final entrada in resumo.gastosOrdenados) {
         final percentual = resumo.totalDespesas == 0
@@ -364,7 +364,7 @@ class MenuTerminal {
   void _mostrarDespedida() {
     print('');
     print(separador('═'));
-    print('  Até a próxima! Que suas finanças sigam na trilha certa. 👋');
+    print('  Até a próxima! Que suas finanças sigam na trilha certa. ');
     print(separador('═'));
   }
 }
